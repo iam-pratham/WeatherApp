@@ -1,0 +1,86 @@
+.strip { overflow: hidden; }
+
+.header {
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.scroll {
+  display: flex;
+  overflow-x: auto;
+  padding: 10px 6px 12px;
+  gap: 2px;
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar { display: none; }
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 12px 10px;
+  border-radius: 14px;
+  min-width: 56px;
+  flex-shrink: 0;
+  cursor: default;
+  transition: background 0.15s;
+}
+.cell:hover { background: rgba(255,255,255,0.06); }
+
+.nowCell {
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.13);
+}
+.nowCell:hover { background: rgba(255,255,255,0.13); }
+
+.time {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.4);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+.nowCell .time { color: rgba(255,255,255,0.8); font-weight: 600; }
+
+.icon { font-size: 22px; }
+
+.precip {
+  font-size: 10px;
+  color: #67e8f9;
+  font-weight: 700;
+  height: 14px;
+}
+.precipGhost { height: 14px; display: block; }
+
+.barWrap {
+  display: flex;
+  align-items: flex-end;
+  height: 54px;
+  width: 100%;
+  justify-content: center;
+}
+
+.bar {
+  width: 5px;
+  border-radius: 5px;
+  background: linear-gradient(to top, rgba(96,165,250,0.35), rgba(148,197,255,0.75));
+  flex-shrink: 0;
+  transition: height 0.4s ease;
+}
+
+.barNow {
+  background: linear-gradient(to top, rgba(96,165,250,0.7), #bfdbfe);
+  width: 6px;
+}
+
+.temp {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+}
+.tempNow {
+  color: rgba(255,255,255,0.97);
+  font-weight: 700;
+  font-size: 15px;
+}

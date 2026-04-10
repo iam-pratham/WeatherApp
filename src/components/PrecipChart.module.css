@@ -1,0 +1,21 @@
+.card { overflow: hidden; }
+
+.header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.chartWrap { padding: 6px 4px 14px; }
+
+.tip {
+  background: rgba(10, 16, 32, 0.92);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.tipDay    { font-size: 11px; color: rgba(255,255,255,0.42); margin-bottom: 2px; }
+.tipVal    { font-size: 26px; font-weight: 300; color: #38bdf8; letter-spacing: -0.04em; line-height: 1; }
+.tipChance { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 2px; }

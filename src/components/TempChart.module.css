@@ -1,0 +1,40 @@
+.card { overflow: hidden; }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.38);
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chartWrap { padding: 6px 4px 14px; }
+
+.tip {
+  background: rgba(10, 16, 32, 0.92);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 10px 14px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.tipTime  { font-size: 11px; color: rgba(255,255,255,0.42); margin-bottom: 2px; }
+.tipTemp  { font-size: 28px; font-weight: 300; color: rgba(255,255,255,0.95); letter-spacing: -0.04em; line-height: 1; }
+.tipFeel  { font-size: 12px; margin-top: 2px; }

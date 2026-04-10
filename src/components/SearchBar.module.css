@@ -1,0 +1,88 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 50px;
+  padding: 8px 14px;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.bar:focus-within,
+.barActive {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+}
+
+.icon { color: rgba(255,255,255,0.38); flex-shrink: 0; }
+
+.input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: rgba(255,255,255,0.92);
+  font-size: 13.5px;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+.input::placeholder { color: rgba(255,255,255,0.28); }
+
+.clear {
+  display: flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.14);
+  border: none; cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.clear:hover { background: rgba(255,255,255,0.24); color: #fff; }
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: rgba(12, 20, 38, 0.96);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  overflow: hidden;
+  z-index: 9999;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  cursor: pointer;
+  color: rgba(255,255,255,0.88);
+  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  transition: background 0.12s;
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: rgba(255,255,255,0.06); }
+
+.pin { color: rgba(255,255,255,0.3); flex-shrink: 0; }
+.name { font-weight: 500; flex: 1; letter-spacing: -0.01em; }
+.meta { color: rgba(255,255,255,0.35); font-size: 11.5px; white-space: nowrap; }
