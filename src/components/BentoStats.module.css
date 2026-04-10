@@ -1,0 +1,29 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2.5rem;
+  gap: 3rem;
+  background: white;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.icon {
+  color: #6366f1;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e1b4b;
+}
+
+.value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e1b4b;
+}

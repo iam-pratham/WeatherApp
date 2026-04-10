@@ -4,11 +4,11 @@ import { searchLocations } from '../api/weather';
 import styles from './SearchBar.module.css';
 
 export default function SearchBar({ onSelect }) {
-  const [query,   setQuery]   = useState('');
+  const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [open,    setOpen]    = useState(false);
-  const timer     = useRef(null);
+  const [open, setOpen] = useState(false);
+  const timer = useRef(null);
   const container = useRef(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export default function SearchBar({ onSelect }) {
         setOpen(true);
       } catch { /* silent */ }
       finally { setLoading(false); }
-    }, 360);
+    }, 400);
     return () => clearTimeout(timer.current);
   }, [query]);
 
@@ -39,42 +39,28 @@ export default function SearchBar({ onSelect }) {
 
   return (
     <div className={styles.wrap} ref={container}>
-      <div className={`${styles.bar} ${query ? styles.barActive : ''}`}>
-        {loading
-          ? <Loader2 size={15} className={`${styles.icon} anim-spin`} />
-          : <Search size={15} className={styles.icon} />
-        }
+      <div className={styles.bar}>
         <input
-          id="location-search"
           className={styles.input}
           type="text"
-          placeholder="Search city or location…"
+          placeholder="Enter city name..."
           value={query}
           onChange={e => setQuery(e.target.value)}
           onFocus={() => results.length > 0 && setOpen(true)}
           autoComplete="off"
-          spellCheck={false}
         />
-        {query && (
-          <button
-            className={styles.clear}
-            onClick={() => { setQuery(''); setResults([]); setOpen(false); }}
-            aria-label="Clear"
-          >
-            <X size={12} />
-          </button>
-        )}
+        {loading 
+          ? <Loader2 size={16} className={`${styles.icon} anim-spin`} />
+          : <Search size={16} className={styles.icon} />
+        }
       </div>
 
       {open && results.length > 0 && (
-        <div className={`${styles.dropdown} anim-in`}>
+        <div className={styles.dropdown}>
           {results.map((loc, i) => (
-            <button key={loc.id || i} className={styles.item} onClick={() => pick(loc)}>
-              <MapPin size={12} className={styles.pin} />
+            <button key={i} className={styles.item} onClick={() => pick(loc)}>
               <span className={styles.name}>{loc.name}</span>
-              <span className={styles.meta}>
-                {loc.state ? `${loc.state}, ` : ''}{loc.country}
-              </span>
+              <span className={styles.meta}>{loc.country}</span>
             </button>
           ))}
         </div>
